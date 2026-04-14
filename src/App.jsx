@@ -330,12 +330,17 @@ function App() {
             </p>
           </div>
           <div className="gallery-grid">
-            {['Zebra zavese', 'Aluminijumske roletne', 'Komarnici', 'Venecijaneri', 'Harmonika vrata', 'Tende i nadstrešnice'].map((label, i) => (
+            {[
+              { label: 'Zebra zavese', img: '/gallery/zebra-zavesa-2.jpg' },
+              { label: 'Aluminijumske roletne', img: '/gallery/aluminijum-pvc-roletne-cena-ugradnja-6.jpg' },
+              { label: 'Komarnici', img: '/gallery/komarnici.jpg' },
+              { label: 'Venecijaneri', img: '/gallery/venecijaneri.jpg' },
+              { label: 'Harmonika vrata', img: '/gallery/harmonika.jpg' },
+              { label: 'Tende i nadstrešnice', img: '/gallery/tenda.jpg' },
+            ].map((item, i) => (
               <div className="gallery-item" key={i}>
-                <span className="gallery-placeholder-icon">
-                  {i % 3 === 0 ? <BlindIcon /> : i % 3 === 1 ? <ZebraIcon /> : <WindowIcon />}
-                </span>
-                <span className="gallery-label">{label}</span>
+                <img src={item.img} alt={item.label} className="gallery-img" />
+                <span className="gallery-label">{item.label}</span>
               </div>
             ))}
           </div>
